@@ -1,0 +1,19 @@
+# Build output
+build/
+DerivedData/
+*.xcuserstate
+
+# Xcode user data
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# macOS
+.DS_Store
+
+# Demo recording (the committed artifact is demo.gif, not the raw .mov)
+screenshots/*.mov
+branch_structure.json
+temp_auto_push.bat
+temp_interactive_push.bat
+.gitignore

@@ -1,0 +1,16 @@
+flowchart TD
+    A["Add Person screen<br/>first name, role, note"] -->|"GPS coordinate"| G["CLGeocoder<br/>reverse geocode -> place name + address"]
+    G --> S["SwiftData store<br/>Person / Place<br/>(CloudKit sync .automatic)"]
+
+    S --> R["Rank all Places by distance<br/>(Core Location)"]
+    R --> M["Monitor 20 closest<br/>CLCircularRegion (100m radius)"]
+    SLC["Significant location change"] --> R
+
+    M -->|"didEnterRegion"| C{"Cooldown check<br/>notifiedThisVisit?"}
+    C -->|"already notified"| X["skip (once per visit)"]
+    C -->|"first time"| N["UNUserNotification<br/>You are near [Place] -<br/>say hi to [Name1] and [Name2]"]
+    M -->|"didExitRegion"| RST["reset cooldown flag"]
+    RST --> S
+
+    S --> MAP["Map screen<br/>MapKit pins + bottom sheet<br/>(.presentationDetents)"]
+    S --> PL["People list<br/>proximity sort + Nearby now"]
